@@ -1,0 +1,834 @@
+
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>My Profile | Hope In Steps</title>
+        <!--Favicon-->
+        <link rel="icon" href="assets/img/favicon.ico" type="image/ico">
+        <!--Google Fonts-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <!--Material symbols Icons-->
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <!--Aos Animations-->
+        <link href="assets/vendor/node_modules/css/aos.css" rel="stylesheet">
+        <!--Main Style-->
+        <link href="assets/css/theme.min.css" rel="stylesheet">
+        <style>
+            .child-avatar {
+                width: 3.5rem;
+                height: 3.5rem;
+                font-size: 1.4rem;
+                font-weight: 600;
+            }
+            .child-header {
+                cursor: pointer;
+            }
+            .child-header .chevron {
+                transition: transform 0.2s ease-in-out;
+            }
+            .child-header[aria-expanded="true"] .chevron {
+                transform: rotate(180deg);
+            }
+            .comments-preview {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .track-dot {
+                width: 0.6rem;
+                height: 0.6rem;
+                border-radius: 50%;
+                display: inline-block;
+            }
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-transparent navbar-sticky navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                  <img src="assets/img/logo.svg" alt="" class="img-fluid logo-light">
+                  <img src="assets/img/logo-white.svg" alt="" class="img-fluid logo-dark">
+                </a>
+
+              <ul class="d-flex order-lg-last ms-auto flex-row navbar-nav align-items-center">
+                <li class="nav-item">
+                  <a class="nav-link active" href="profile.html">Profile</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="development-tracks.html">Development Tracks</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Resources
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="resourcesDropdown">
+                    <li><a class="dropdown-item" href="resource-help-center.html">Help Center</a></li>
+                    <li><a class="dropdown-item" href="resource-blog.html">Articles</a></li>
+                  </ul>
+                </li>
+
+                <!--:Dark Mode:-->
+                <li class="nav-item dropdown ms-3">
+                  <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" id="bs-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static">
+                    <span class="theme-icon-active d-flex align-items-center">
+                      <span class="material-icons align-middle">lightbulb</span>
+                    </span>
+                  </a>
+                  <!--:Dark Mode Options:-->
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bs-theme" style="--bs-dropdown-min-width: 9rem;">
+                    <li class="mb-1">
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">lightbulb</span>
+                        </span>
+                        Light
+                      </button>
+                    </li>
+                    <li class="mb-1">
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">dark_mode</span>
+                        </span>
+                        Dark
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">invert_colors</span>
+                        </span>
+                        Auto
+                      </button>
+                    </li>
+                  </ul>
+                </li>
+
+                <li class="nav-item ms-3">
+                  <a href="#!" class="btn btn-outline-primary">Login</a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+        <!--Header-->
+        <section class="position-relative bg-style-1 overflow-hidden">
+            <div class="container position-relative pt-10 pt-lg-12 pb-7 pb-lg-8">
+                <div class="row pt-lg-5 align-items-center">
+                    <div class="col-lg-9 mx-auto">
+                        <h1 class="mb-3 display-5">My Profile</h1>
+                        <p class="mb-0 lead">
+                            Manage the children on your account. Select a child to view or update their
+                            details, see what they're working on right now, and look back at everything
+                            they've already mastered.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="position-relative">
+            <div class="container pb-8 pb-lg-11 mt-n5 position-relative">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h4 class="mb-0">Your Children</h4>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_child">
+                                <span class="material-icons align-middle fs-5 me-1">add</span> Add a Child
+                            </button>
+                        </div>
+
+                        <!--Children list (full-width sections)-->
+                        <div id="children_list"></div>
+
+                        <!--Empty state-->
+                        <div id="children_empty" class="card border-0 shadow-sm text-center p-5 d-none">
+                            <div class="size-4x mx-auto bg-body-secondary rounded-circle mb-3 d-flex align-items-center justify-content-center">
+                                <span class="material-icons align-middle fs-1">child_care</span>
+                            </div>
+                            <h5 class="mb-2">No children added yet</h5>
+                            <p class="text-muted mb-4">Add your first child to start tracking their progress.</p>
+                            <div>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_add_child">
+                                    <span class="material-icons align-middle fs-5 me-1">add</span> Add a Child
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Add Child Modal-->
+        <div class="modal fade" id="modal_add_child" tabindex="-1" aria-labelledby="modal_add_childLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modal_add_childLabel">Add a Child</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="add_child_form" novalidate>
+                            <div class="mb-3">
+                                <label class="h6" for="new_child_nickname">Nickname <span class="text-danger">*</span></label>
+                                <input type="text" id="new_child_nickname" name="child_nickname" class="form-control form-control-lg" placeholder="e.g. Leon" required>
+                                <div class="invalid-feedback">Please enter a nickname.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="h6" for="new_child_school_year">Current school year <span class="text-danger">*</span></label>
+                                <select id="new_child_school_year" name="child_school_year" class="form-select form-select-lg" required>
+                                    <option value="" selected disabled>Choose school year</option>
+                                    <option value="Pre-K">Pre-K</option>
+                                    <option value="Kindergarten">Kindergarten</option>
+                                    <option value="1st Grade">1st Grade</option>
+                                    <option value="2nd Grade">2nd Grade</option>
+                                    <option value="3rd Grade">3rd Grade</option>
+                                    <option value="4th Grade">4th Grade</option>
+                                    <option value="5th Grade">5th Grade</option>
+                                    <option value="6th Grade">6th Grade</option>
+                                    <option value="7th Grade">7th Grade</option>
+                                    <option value="8th Grade">8th Grade</option>
+                                    <option value="Not yet in school">Not yet in school</option>
+                                </select>
+                                <div class="invalid-feedback">Please choose a school year.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="h6" for="new_child_setting">Education setting <span class="text-danger">*</span></label>
+                                <select id="new_child_setting" name="child_setting" class="form-select form-select-lg" required>
+                                    <option value="" selected disabled>Choose education setting</option>
+                                    <option value="General Education">General Education</option>
+                                    <option value="Mixed / Co-Taught">Mixed / Co-Taught</option>
+                                    <option value="Special Education">Special Education</option>
+                                    <option value="Self-Contained Classroom">Self-Contained Classroom</option>
+                                    <option value="Homeschool">Homeschool</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <div class="invalid-feedback">Please choose an education setting.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="h6" for="new_child_gender">Gender <span class="text-danger">*</span></label>
+                                <select id="new_child_gender" name="child_gender" class="form-select form-select-lg" required>
+                                    <option value="" selected disabled>Choose gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Non-binary">Non-binary</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                                <div class="invalid-feedback">Please choose a gender.</div>
+                            </div>
+                            <div class="mb-1">
+                                <label class="h6" for="new_child_comments">Comments</label>
+                                <textarea id="new_child_comments" name="child_comments" rows="3" class="form-control" placeholder="Anything the team should know — interests, sensitivities, past programs, etc."></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="save_new_child_btn" class="btn btn-primary">
+                            <span class="material-icons align-middle fs-5 me-1">check</span> Save Child
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Delete Confirmation Modal-->
+        <div class="modal fade" id="modal_delete_child" tabindex="-1" aria-labelledby="modal_delete_childLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" style="max-width:360px">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modal_delete_childLabel">Remove Child</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-0">Are you sure you want to remove <strong id="delete_child_name"></strong> from your profile? This can't be undone.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="confirm_delete_btn" class="btn btn-danger">
+                            <span class="material-icons align-middle fs-5 me-1">delete</span> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+          <!-- Back to Top button -->
+          <a data-tippy-placement="left" data-tippy-content="Scroll to Top" href="#" class="toTop btn text-body bg-primary-subtle border-0 p-0 size-3x shadow d-flex align-items-center justify-content-center">
+            <span class="material-icons align-middle">
+                arrow_upward
+                </span>
+                </a>
+          <!--Footer Start-->
+
+        <!--::Footer default-->
+        <footer class="footer border-top position-relative">
+            <div class="container pt-8 pb-5 pt-lg-11">
+                <div class="row justify-content-between">
+                    <div class="col-md-5 col-xl-4 mb-5">
+                        <div class="row mb-5">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div
+                                        class="flex-shrink-0 size-3x bg-primary text-white d-flex align-items-center justify-content-center rounded-pill me-3">
+                                        <span class="material-icons fs-3 align-middle">groups</span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-1">5</h4>
+                                        <div class="text-muted small">Development tracks</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div
+                                        class="flex-shrink-0 size-3x text-bg-success d-flex align-items-center justify-content-center rounded-pill me-3">
+                                        <span class="material-icons fs-3 align-middle">flag</span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-1">21</h4>
+                                        <div class="text-muted small">Total milestones</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="mb-3">Questions about your account?</h5>
+                        <p class="mb-0 text-muted">Reach out any time at <a href="mailto:admin@hopeinsteps.com">admin@hopeinsteps.com</a></p>
+                    </div>
+                    <div class="col-md-7 col-lg-6 mb-5">
+                        <h5 class="mb-4">Join Now For Early Access</h5>
+                        <p class="mb-4">
+                            Join our mailing list to stay in the loop with new skill builders, learning paths, and tips for supporting every learner's next step.
+                        </p>
+                        <form>
+                            <div class="position-relative d-flex flex-column flex-md-row">
+                                <input type="text" class="form-control mb-2 mb-md-0 me-md-2" placeholder="Your work email" required>
+                                <button type="submit" class="btn btn-primary flex-shrink-0">I'm In</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <hr class="mt-0 mb-6">
+                <div class="row">
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Skill Builders</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#!">Language</a></li>
+                            <li><a href="#!">Cognitive</a></li>
+                            <li><a href="#!">Social-Emotional</a></li>
+                            <li><a href="#!">Motor Skills</a></li>
+                            <li><a href="#!">Behavior</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Profile</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="profile.html">Children</a></li>
+                            <li><a href="#!">Practise</a></li>
+                            <li><a href="#!">Respond</a></li>
+                            <li><a href="#!">Settings</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Resources</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="resource-help-center.html">Help center</a></li>
+                            <li><a href="resource-blog.html">Articles</a></li>
+                            <li><a href="#!">Partners</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Company</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#!">About</a></li>
+                            <li><a href="#!">Career</a></li>
+                            <li><a href="#!">Privacy</a></li>
+                            <li><a href="#!">Terms &amp; conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="mt-0 mb-5">
+                <span class="d-block lh-sm small text-muted">© Copyright
+                    <script>
+                        document.write(new Date().getFullYear())
+                    </script>. Hope In Steps
+                </span>
+            </div>
+        </footer>
+        <!--script-->
+        <script src="assets/js/theme.bundle.min.js"></script>
+        <script>
+            (function () {
+                // ---- Reference track / milestone data (mirrors development-tracks.html) ----
+                var TRACKS = [
+                    { key: "language", name: "Language", icon: "record_voice_over", color: "primary", milestones: [
+                        { id: "lang1", title: "Follows one-step directions" },
+                        { id: "lang2", title: "Uses 2–3 word phrases" },
+                        { id: "lang3", title: "Answers \"wh-\" questions" },
+                        { id: "lang4", title: "Engages in back-and-forth conversation" },
+                        { id: "lang5", title: "Retells a short story in sequence" }
+                    ]},
+                    { key: "cognitive", name: "Cognitive Skills", icon: "psychology", color: "info", milestones: [
+                        { id: "cog1", title: "Matches shapes and colors" },
+                        { id: "cog2", title: "Completes simple puzzles" },
+                        { id: "cog3", title: "Understands cause and effect" },
+                        { id: "cog4", title: "Sorts objects by category" }
+                    ]},
+                    { key: "social", name: "Social-Emotional", icon: "diversity_3", color: "danger", milestones: [
+                        { id: "soc1", title: "Takes turns during play" },
+                        { id: "soc2", title: "Recognizes emotions in self and others" },
+                        { id: "soc3", title: "Initiates play with peers" },
+                        { id: "soc4", title: "Manages transitions calmly" }
+                    ]},
+                    { key: "motor", name: "Motor Skills", icon: "front_hand", color: "success", milestones: [
+                        { id: "mot1", title: "Holds a writing utensil correctly" },
+                        { id: "mot2", title: "Uses scissors with control" },
+                        { id: "mot3", title: "Completes multi-step motor tasks" },
+                        { id: "mot4", title: "Maintains balance during activities" }
+                    ]},
+                    { key: "behavior", name: "Behavior &amp; Independence", icon: "emoji_events", color: "warning", milestones: [
+                        { id: "beh1", title: "Follows classroom routine independently" },
+                        { id: "beh2", title: "Requests help appropriately" },
+                        { id: "beh3", title: "Completes tasks without prompting" },
+                        { id: "beh4", title: "Uses replacement behaviors" }
+                    ]}
+                ];
+
+                function milestoneLookup(id) {
+                    for (var t = 0; t < TRACKS.length; t++) {
+                        for (var m = 0; m < TRACKS[t].milestones.length; m++) {
+                            if (TRACKS[t].milestones[m].id === id) {
+                                return { track: TRACKS[t], milestone: TRACKS[t].milestones[m] };
+                            }
+                        }
+                    }
+                    return null;
+                }
+
+                function defaultMilestoneStatus() {
+                    var status = {};
+                    TRACKS.forEach(function (track) {
+                        track.milestones.forEach(function (m) {
+                            status[m.id] = { status: "not_started", date: null };
+                        });
+                    });
+                    return status;
+                }
+
+                // ---- Sample seed data (replace with real API data) ----
+                var children = [
+                    {
+                        id: makeId(),
+                        nickname: "Leon",
+                        school_year: "3rd Grade",
+                        setting: "Self-Contained Classroom",
+                        gender: "Male",
+                        comments: "Responds well to visual schedules. Prefers morning sessions.",
+                        milestones: {
+                            lang1: { status: "mastered", date: "2026-03-02" },
+                            lang2: { status: "mastered", date: "2026-03-20" },
+                            lang3: { status: "mastered", date: "2026-04-10" },
+                            lang4: { status: "in_progress", date: null },
+                            lang5: { status: "not_started", date: null },
+                            cog1: { status: "mastered", date: "2026-02-15" },
+                            cog2: { status: "mastered", date: "2026-03-05" },
+                            cog3: { status: "in_progress", date: null },
+                            cog4: { status: "not_started", date: null },
+                            soc1: { status: "mastered", date: "2026-01-20" },
+                            soc2: { status: "in_progress", date: null },
+                            soc3: { status: "not_started", date: null },
+                            soc4: { status: "not_started", date: null },
+                            mot1: { status: "mastered", date: "2025-11-10" },
+                            mot2: { status: "mastered", date: "2025-12-01" },
+                            mot3: { status: "mastered", date: "2026-01-05" },
+                            mot4: { status: "mastered", date: "2026-01-25" },
+                            beh1: { status: "mastered", date: "2026-02-01" },
+                            beh2: { status: "mastered", date: "2026-02-20" },
+                            beh3: { status: "in_progress", date: null },
+                            beh4: { status: "not_started", date: null }
+                        }
+                    },
+                    {
+                        id: makeId(),
+                        nickname: "Grace",
+                        school_year: "2nd Grade",
+                        setting: "General Education",
+                        gender: "Female",
+                        comments: "Loves group games. Working on managing transitions calmly.",
+                        milestones: {
+                            lang1: { status: "mastered", date: "2026-01-10" },
+                            lang2: { status: "mastered", date: "2026-01-28" },
+                            lang3: { status: "mastered", date: "2026-02-14" },
+                            lang4: { status: "mastered", date: "2026-03-15" },
+                            lang5: { status: "in_progress", date: null },
+                            cog1: { status: "mastered", date: "2026-01-05" },
+                            cog2: { status: "mastered", date: "2026-01-22" },
+                            cog3: { status: "mastered", date: "2026-02-10" },
+                            cog4: { status: "in_progress", date: null },
+                            soc1: { status: "mastered", date: "2026-01-15" },
+                            soc2: { status: "mastered", date: "2026-02-05" },
+                            soc3: { status: "in_progress", date: null },
+                            soc4: { status: "not_started", date: null },
+                            mot1: { status: "mastered", date: "2025-10-20" },
+                            mot2: { status: "mastered", date: "2025-11-15" },
+                            mot3: { status: "mastered", date: "2025-12-10" },
+                            mot4: { status: "mastered", date: "2026-01-02" },
+                            beh1: { status: "mastered", date: "2026-01-18" },
+                            beh2: { status: "mastered", date: "2026-02-08" },
+                            beh3: { status: "in_progress", date: null },
+                            beh4: { status: "not_started", date: null }
+                        }
+                    }
+                ];
+
+                var childPendingDeleteId = null;
+
+                function makeId() {
+                    return 'c_' + Math.random().toString(36).slice(2, 10);
+                }
+
+                function initials(name) {
+                    return name.trim().slice(0, 2).toUpperCase();
+                }
+
+                function settingBadgeClass(setting) {
+                    var map = {
+                        "General Education": "bg-success-subtle text-success",
+                        "Mixed / Co-Taught": "bg-info-subtle text-info",
+                        "Special Education": "bg-primary-subtle text-primary",
+                        "Self-Contained Classroom": "bg-warning-subtle text-warning",
+                        "Homeschool": "bg-secondary-subtle text-secondary",
+                        "Other": "bg-body-secondary text-body"
+                    };
+                    return map[setting] || "bg-body-secondary text-body";
+                }
+
+                function genderIcon(gender) {
+                    if (gender === "Male") return "male";
+                    if (gender === "Female") return "female";
+                    return "person";
+                }
+
+                function formatDate(iso) {
+                    if (!iso) return "";
+                    var d = new Date(iso + "T00:00:00");
+                    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+                }
+
+                function trackProgressCount(child, track) {
+                    var mastered = 0;
+                    track.milestones.forEach(function (m) {
+                        if (child.milestones[m.id] && child.milestones[m.id].status === "mastered") mastered++;
+                    });
+                    return { mastered: mastered, total: track.milestones.length };
+                }
+
+                // Returns the milestone a child is actively working on for a track,
+                // or null if every milestone in that track is already mastered.
+                function currentMilestoneForTrack(child, track) {
+                    for (var i = 0; i < track.milestones.length; i++) {
+                        var m = track.milestones[i];
+                        var s = child.milestones[m.id];
+                        if (s && s.status === "in_progress") {
+                            return { milestone: m, upNext: false };
+                        }
+                    }
+                    for (var j = 0; j < track.milestones.length; j++) {
+                        var m2 = track.milestones[j];
+                        var s2 = child.milestones[m2.id];
+                        if (s2 && s2.status === "not_started") {
+                            return { milestone: m2, upNext: true };
+                        }
+                    }
+                    return null;
+                }
+
+                function renderCurrentMilestones(child) {
+                    var html = "";
+                    TRACKS.forEach(function (track) {
+                        var current = currentMilestoneForTrack(child, track);
+                        var counts = trackProgressCount(child, track);
+                        html += '' +
+                        '<div class="d-flex align-items-start py-3 border-bottom">' +
+                            '<span class="track-dot bg-' + track.color + ' flex-shrink-0 mt-2 me-3"></span>' +
+                            '<div class="flex-grow-1">' +
+                                '<div class="d-flex align-items-center justify-content-between">' +
+                                    '<h6 class="mb-1">' + track.name + '</h6>' +
+                                    '<span class="small text-muted flex-shrink-0">' + counts.mastered + '/' + counts.total + ' mastered</span>' +
+                                '</div>' +
+                                (current
+                                    ? '<p class="mb-0">' +
+                                        (current.upNext ? '<span class="badge bg-body-secondary text-body me-2">Up next</span>' : '<span class="badge bg-warning-subtle text-warning me-2">In progress</span>') +
+                                        current.milestone.title +
+                                      '</p>'
+                                    : '<p class="mb-0"><span class="badge bg-success-subtle text-success me-2">Complete</span>All milestones mastered in this track</p>') +
+                            '</div>' +
+                        '</div>';
+                    });
+                    return '<div>' + html + '</div>' +
+                        '<a href="development-tracks.html" class="small d-inline-block mt-3">See full development tracks &rarr;</a>';
+                }
+
+                function renderHistory(child) {
+                    var achieved = [];
+                    TRACKS.forEach(function (track) {
+                        track.milestones.forEach(function (m) {
+                            var s = child.milestones[m.id];
+                            if (s && s.status === "mastered") {
+                                achieved.push({ track: track, milestone: m, date: s.date });
+                            }
+                        });
+                    });
+                    achieved.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+
+                    if (achieved.length === 0) {
+                        return '<p class="text-muted mb-0">No milestones mastered yet — check back soon!</p>';
+                    }
+
+                    var html = '<ul class="list-group list-group-flush">';
+                    achieved.forEach(function (a) {
+                        html += '' +
+                        '<li class="list-group-item bg-transparent px-0 d-flex align-items-center">' +
+                            '<span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>' +
+                            '<div class="flex-grow-1">' +
+                                '<h6 class="mb-0">' + a.milestone.title + '</h6>' +
+                                '<small class="text-muted">' + a.track.name + '</small>' +
+                            '</div>' +
+                            '<span class="small text-muted flex-shrink-0">' + formatDate(a.date) + '</span>' +
+                        '</li>';
+                    });
+                    html += '</ul>';
+                    return html;
+                }
+
+                function renderDetailsForm(child) {
+                    var uid = child.id;
+                    return '' +
+                    '<form class="child-details-form" data-child-id="' + uid + '">' +
+                        '<div class="row">' +
+                            '<div class="col-md-6 mb-3">' +
+                                '<label class="h6">Nickname</label>' +
+                                '<input type="text" class="form-control form-control-lg" data-field="nickname" value="' + escapeAttr(child.nickname) + '">' +
+                            '</div>' +
+                            '<div class="col-md-6 mb-3">' +
+                                '<label class="h6">Current school year</label>' +
+                                '<select class="form-select form-select-lg" data-field="school_year">' +
+                                    ["Pre-K", "Kindergarten", "1st Grade", "2nd Grade", "3rd Grade", "4th Grade", "5th Grade", "6th Grade", "7th Grade", "8th Grade", "Not yet in school"]
+                                        .map(function (opt) { return '<option value="' + opt + '" ' + (opt === child.school_year ? 'selected' : '') + '>' + opt + '</option>'; }).join('') +
+                                '</select>' +
+                            '</div>' +
+                            '<div class="col-md-6 mb-3">' +
+                                '<label class="h6">Education setting</label>' +
+                                '<select class="form-select form-select-lg" data-field="setting">' +
+                                    ["General Education", "Mixed / Co-Taught", "Special Education", "Self-Contained Classroom", "Homeschool", "Other"]
+                                        .map(function (opt) { return '<option value="' + opt + '" ' + (opt === child.setting ? 'selected' : '') + '>' + opt + '</option>'; }).join('') +
+                                '</select>' +
+                            '</div>' +
+                            '<div class="col-md-6 mb-3">' +
+                                '<label class="h6">Gender</label>' +
+                                '<select class="form-select form-select-lg" data-field="gender">' +
+                                    ["Male", "Female", "Non-binary", "Prefer not to say"]
+                                        .map(function (opt) { return '<option value="' + opt + '" ' + (opt === child.gender ? 'selected' : '') + '>' + opt + '</option>'; }).join('') +
+                                '</select>' +
+                            '</div>' +
+                            '<div class="col-12 mb-3">' +
+                                '<label class="h6">Comments</label>' +
+                                '<textarea class="form-control" rows="3" data-field="comments">' + escapeHtml(child.comments) + '</textarea>' +
+                            '</div>' +
+                        '</div>' +
+                        '<button type="button" class="btn btn-primary save-details-btn" data-child-id="' + uid + '">' +
+                            '<span class="material-icons align-middle fs-5 me-1">save</span> Save Changes' +
+                        '</button>' +
+                        '<span class="small text-success ms-3 d-none saved-msg align-middle">' +
+                            '<span class="material-icons align-middle fs-6 me-1">check_circle</span>Saved' +
+                        '</span>' +
+                    '</form>';
+                }
+
+                function escapeAttr(str) {
+                    return (str || "").replace(/"/g, "&quot;");
+                }
+                function escapeHtml(str) {
+                    var div = document.createElement("div");
+                    div.textContent = str || "";
+                    return div.innerHTML;
+                }
+
+                function renderChildren() {
+                    var listEl = document.getElementById("children_list");
+                    var emptyEl = document.getElementById("children_empty");
+
+                    if (children.length === 0) {
+                        listEl.innerHTML = "";
+                        emptyEl.classList.remove("d-none");
+                        return;
+                    }
+                    emptyEl.classList.add("d-none");
+
+                    var html = "";
+                    children.forEach(function (child) {
+                        var panelId = "panel_" + child.id;
+                        var detailsTabId = "details_" + child.id;
+                        var currentTabId = "current_" + child.id;
+                        var historyTabId = "history_" + child.id;
+
+                        html += '' +
+                        '<div class="card border-0 shadow-sm mb-4">' +
+                            '<div class="d-flex align-items-center p-4">' +
+                                '<div class="child-header d-flex align-items-center flex-grow-1" role="button" aria-expanded="false" data-bs-toggle="collapse" data-bs-target="#' + panelId + '">' +
+                                    '<div class="flex-shrink-0 child-avatar rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3">' + initials(child.nickname) + '</div>' +
+                                    '<div class="flex-grow-1">' +
+                                        '<h5 class="mb-1">' + child.nickname + '</h5>' +
+                                        '<div class="d-flex flex-wrap gap-2">' +
+                                            '<span class="badge bg-body-secondary text-body">' + child.school_year + '</span>' +
+                                            '<span class="badge ' + settingBadgeClass(child.setting) + '">' + child.setting + '</span>' +
+                                            '<span class="badge bg-body-secondary text-body"><span class="material-icons align-middle fs-6 me-1">' + genderIcon(child.gender) + '</span>' + child.gender + '</span>' +
+                                        '</div>' +
+                                        (child.comments ? '<p class="text-muted small comments-preview mb-0 mt-2">' + escapeHtml(child.comments) + '</p>' : '') +
+                                    '</div>' +
+                                    '<span class="material-icons chevron ms-3 flex-shrink-0 opacity-50">expand_more</span>' +
+                                '</div>' +
+                                '<button type="button" class="btn btn-outline-danger border-0 p-2 ms-2 flex-shrink-0 delete-child-btn" data-id="' + child.id + '" data-name="' + escapeAttr(child.nickname) + '" title="Remove child">' +
+                                    '<span class="material-icons align-middle">delete</span>' +
+                                '</button>' +
+                            '</div>' +
+                            '<div class="collapse" id="' + panelId + '">' +
+                                '<div class="px-4 pb-4 border-top pt-4">' +
+                                    '<ul class="nav nav-pills mb-4" role="tablist">' +
+                                        '<li class="nav-item">' +
+                                            '<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#' + detailsTabId + '" type="button">' +
+                                                '<span class="material-icons align-middle fs-6 me-1">edit</span>Details' +
+                                            '</button>' +
+                                        '</li>' +
+                                        '<li class="nav-item">' +
+                                            '<button class="nav-link" data-bs-toggle="tab" data-bs-target="#' + currentTabId + '" type="button">' +
+                                                '<span class="material-icons align-middle fs-6 me-1">flag</span>Current Milestones' +
+                                            '</button>' +
+                                        '</li>' +
+                                        '<li class="nav-item">' +
+                                            '<button class="nav-link" data-bs-toggle="tab" data-bs-target="#' + historyTabId + '" type="button">' +
+                                                '<span class="material-icons align-middle fs-6 me-1">history</span>Achieved Milestones' +
+                                            '</button>' +
+                                        '</li>' +
+                                    '</ul>' +
+                                    '<div class="tab-content">' +
+                                        '<div class="tab-pane fade show active" id="' + detailsTabId + '">' + renderDetailsForm(child) + '</div>' +
+                                        '<div class="tab-pane fade" id="' + currentTabId + '">' + renderCurrentMilestones(child) + '</div>' +
+                                        '<div class="tab-pane fade" id="' + historyTabId + '">' + renderHistory(child) + '</div>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                    });
+                    listEl.innerHTML = html;
+
+                    // Track expanded/collapsed state on the header chevron
+                    document.querySelectorAll(".child-header").forEach(function (header) {
+                        var targetSel = header.getAttribute("data-bs-target");
+                        var targetEl = document.querySelector(targetSel);
+                        if (!targetEl) return;
+                        targetEl.addEventListener("shown.bs.collapse", function () { header.setAttribute("aria-expanded", "true"); });
+                        targetEl.addEventListener("hidden.bs.collapse", function () { header.setAttribute("aria-expanded", "false"); });
+                    });
+
+                    // Delete buttons
+                    document.querySelectorAll(".delete-child-btn").forEach(function (btn) {
+                        btn.addEventListener("click", function (e) {
+                            e.stopPropagation();
+                            childPendingDeleteId = btn.getAttribute("data-id");
+                            document.getElementById("delete_child_name").textContent = btn.getAttribute("data-name");
+                            var modal = new bootstrap.Modal(document.getElementById("modal_delete_child"));
+                            modal.show();
+                        });
+                    });
+
+                    // Save details buttons
+                    document.querySelectorAll(".save-details-btn").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            var childId = btn.getAttribute("data-child-id");
+                            var form = document.querySelector('.child-details-form[data-child-id="' + childId + '"]');
+                            var child = children.find(function (c) { return c.id === childId; });
+                            if (!child || !form) return;
+
+                            form.querySelectorAll("[data-field]").forEach(function (field) {
+                                child[field.getAttribute("data-field")] = field.value;
+                            });
+
+                            // Re-render just this card's header info without collapsing the panel
+                            renderChildren();
+                            // Re-open the same panel and details tab after re-render
+                            var panel = document.getElementById("panel_" + childId);
+                            if (panel) {
+                                new bootstrap.Collapse(panel, { toggle: false }).show();
+                                var header = document.querySelector('.child-header[data-bs-target="#panel_' + childId + '"]');
+                                if (header) header.setAttribute("aria-expanded", "true");
+                            }
+                            var msg = document.querySelector('.child-details-form[data-child-id="' + childId + '"] .saved-msg');
+                            if (msg) {
+                                msg.classList.remove("d-none");
+                                setTimeout(function () { msg.classList.add("d-none"); }, 2000);
+                            }
+                        });
+                    });
+                }
+
+                document.getElementById("confirm_delete_btn").addEventListener("click", function () {
+                    if (childPendingDeleteId) {
+                        children = children.filter(function (c) { return c.id !== childPendingDeleteId; });
+                        childPendingDeleteId = null;
+                        renderChildren();
+                    }
+                    bootstrap.Modal.getInstance(document.getElementById("modal_delete_child")).hide();
+                });
+
+                document.getElementById("save_new_child_btn").addEventListener("click", function () {
+                    var form = document.getElementById("add_child_form");
+                    var nickname = document.getElementById("new_child_nickname");
+                    var schoolYear = document.getElementById("new_child_school_year");
+                    var setting = document.getElementById("new_child_setting");
+                    var gender = document.getElementById("new_child_gender");
+                    var comments = document.getElementById("new_child_comments");
+
+                    var valid = true;
+                    [nickname, schoolYear, setting, gender].forEach(function (field) {
+                        if (!field.value) {
+                            field.classList.add("is-invalid");
+                            valid = false;
+                        } else {
+                            field.classList.remove("is-invalid");
+                        }
+                    });
+                    if (!valid) return;
+
+                    children.push({
+                        id: makeId(),
+                        nickname: nickname.value.trim(),
+                        school_year: schoolYear.value,
+                        setting: setting.value,
+                        gender: gender.value,
+                        comments: comments.value.trim(),
+                        milestones: defaultMilestoneStatus()
+                    });
+
+                    form.reset();
+                    [nickname, schoolYear, setting, gender].forEach(function (field) {
+                        field.classList.remove("is-invalid");
+                    });
+                    bootstrap.Modal.getInstance(document.getElementById("modal_add_child")).hide();
+                    renderChildren();
+                });
+
+                renderChildren();
+            })();
+        </script>
+    </body>
+
+</html>

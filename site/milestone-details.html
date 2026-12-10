@@ -1,0 +1,554 @@
+
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Milestone Details | Hope In Steps</title>
+        <!--Favicon-->
+        <link rel="icon" href="assets/img/favicon.ico" type="image/ico">
+        <!--Google Fonts-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <!--Material symbols Icons-->
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <!--Aos Animations-->
+        <link href="assets/vendor/node_modules/css/aos.css" rel="stylesheet">
+        <!--Main Style-->
+        <link href="assets/css/theme.min.css" rel="stylesheet">
+        <style>
+            /* Star rating input */
+            .star-rating {
+                display: inline-flex;
+                flex-direction: row-reverse;
+                justify-content: flex-end;
+            }
+            .star-rating input {
+                position: absolute;
+                opacity: 0;
+                width: 1px;
+                height: 1px;
+            }
+            .star-rating label {
+                cursor: pointer;
+                margin: 0;
+                padding: 0 2px;
+                line-height: 1;
+            }
+            .star-rating label .material-icons {
+                font-size: 2rem;
+                color: var(--bs-border-color);
+                transition: color 0.15s ease-in-out;
+            }
+            .star-rating input:checked ~ label .material-icons,
+            .star-rating label:hover .material-icons,
+            .star-rating label:hover ~ label .material-icons {
+                color: #f5b301;
+            }
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-transparent navbar-sticky navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                  <img src="assets/img/logo.svg" alt="" class="img-fluid logo-light">
+                  <img src="assets/img/logo-white.svg" alt="" class="img-fluid logo-dark">
+                </a>
+
+              <ul class="d-flex order-lg-last ms-auto flex-row navbar-nav align-items-center">
+                <li class="nav-item">
+                  <a class="nav-link" href="development-tracks.html">Development Tracks</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Resources
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="resourcesDropdown">
+                    <li><a class="dropdown-item" href="resource-help-center.html">Help Center</a></li>
+                    <li><a class="dropdown-item" href="resource-blog.html">Articles</a></li>
+                  </ul>
+                </li>
+
+                <!--:Dark Mode:-->
+                <li class="nav-item dropdown ms-3">
+                  <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" id="bs-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static">
+                    <span class="theme-icon-active d-flex align-items-center">
+                      <span class="material-icons align-middle">lightbulb</span>
+                    </span>
+                  </a>
+                  <!--:Dark Mode Options:-->
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bs-theme" style="--bs-dropdown-min-width: 9rem;">
+                    <li class="mb-1">
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">lightbulb</span>
+                        </span>
+                        Light
+                      </button>
+                    </li>
+                    <li class="mb-1">
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">dark_mode</span>
+                        </span>
+                        Dark
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">invert_colors</span>
+                        </span>
+                        Auto
+                      </button>
+                    </li>
+                  </ul>
+                </li>
+
+                <li class="nav-item ms-3">
+                  <a href="#!" class="btn btn-outline-primary">Login</a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+        <!--Header-->
+        <section class="position-relative bg-style-1 overflow-hidden">
+            <div class="container position-relative pt-10 pt-lg-12 pb-7 pb-lg-8">
+                <div class="row pt-lg-5 align-items-center">
+                    <div class="col-lg-9 mx-auto">
+                        <nav aria-label="breadcrumb" class="mb-4">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                                <li class="breadcrumb-item"><a href="development-tracks.html">Development Tracks</a></li>
+                                <li class="breadcrumb-item"><a href="#!">Language</a></li>
+                                <li class="breadcrumb-item active">Milestone</li>
+                            </ol>
+                        </nav>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <span class="badge bg-primary-subtle text-primary">
+                                <span class="material-icons align-middle fs-6 me-1">record_voice_over</span>Language Track
+                            </span>
+                            <span class="badge bg-warning-subtle text-warning">
+                                <span class="material-icons align-middle fs-6 me-1">radio_button_unchecked</span>In progress
+                            </span>
+                        </div>
+                        <h1 class="mb-3 display-5">Engages in Back-and-Forth Conversation</h1>
+                        <p class="mb-0 lead">
+                            Maintains three or more conversational turns on a shared topic, using appropriate
+                            eye contact, waiting, and on-topic responses.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="position-relative">
+            <div class="container pb-8 pb-lg-11 mt-n5 position-relative">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+
+                        <!--Overview / Developer card-->
+                        <div class="card border-0 shadow hover-lift mb-5">
+                            <div class="card-body p-4 p-lg-5">
+                                <div class="row">
+                                    <div class="col-md-8 mb-4 mb-md-0">
+                                        <h4 class="mb-3">Milestone Overview</h4>
+                                        <p class="mb-3">
+                                            This milestone targets sustained, reciprocal conversation. The learner
+                                            should initiate a comment or question, respond to a partner's reply,
+                                            and keep the topic going for at least three back-and-forth turns
+                                            without redirection.
+                                        </p>
+                                        <h6 class="mb-2">Mastery Criteria</h6>
+                                        <ul class="list-unstyled mb-4">
+                                            <li class="mb-2 d-flex align-items-start">
+                                                <span class="material-icons align-middle me-2 opacity-50">arrow_right_alt</span>
+                                                <span class="flex-grow-1">3+ conversational turns on a shared topic</span>
+                                            </li>
+                                            <li class="mb-2 d-flex align-items-start">
+                                                <span class="material-icons align-middle me-2 opacity-50">arrow_right_alt</span>
+                                                <span class="flex-grow-1">Maintains topic without adult redirection</span>
+                                            </li>
+                                            <li class="mb-0 d-flex align-items-start">
+                                                <span class="material-icons align-middle me-2 opacity-50">arrow_right_alt</span>
+                                                <span class="flex-grow-1">Achieved across 3 consecutive sessions</span>
+                                            </li>
+                                        </ul>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="badge bg-body-secondary text-body">Ages 6-9</span>
+                                            <span class="badge bg-body-secondary text-body">Mild to Moderate Support</span>
+                                            <span class="badge bg-body-secondary text-body">GenEd &amp; Self-Contained</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="bg-body-tertiary rounded-4 p-4 h-100">
+                                            <h6 class="mb-3 opacity-75">Program Team</h6>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <div class="flex-shrink-0 size-3x rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3">
+                                                    <span class="material-icons">psychology</span>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <small class="d-block opacity-75">Program Designer / BCBA</small>
+                                                    <h6 class="mb-0">Kyler Min</h6>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <div class="flex-shrink-0 size-3x rounded-circle bg-info text-white d-flex align-items-center justify-content-center me-3">
+                                                    <span class="material-icons">support_agent</span>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <small class="d-block opacity-75">Instructing RBT</small>
+                                                    <h6 class="mb-0">Jammie Wang</h6>
+                                                </div>
+                                            </div>
+                                            <hr>
+                                            <small class="d-block opacity-75">Last updated</small>
+                                            <span>4 days ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Sample training videos-->
+                        <h4 class="mb-4">Sample Training Videos</h4>
+                        <p class="mb-4 text-muted">
+                            Short demonstration videos showing how to run this program with a learner. Use them
+                            as a model before your first session, or to check your implementation.
+                        </p>
+                        <div class="row mb-6 g-4">
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm hover-lift h-100">
+                                    <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                        <iframe src="https://www.youtube.com/embed/zpOULjyy-n8?rel=0" title="Introducing the conversation ladder" allowfullscreen></iframe>
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="mb-1">Introducing the Conversation Ladder</h6>
+                                        <small class="text-muted">4 min · Getting started demo</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm hover-lift h-100">
+                                    <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                        <iframe src="https://www.youtube.com/embed/zpOULjyy-n8?rel=0" title="Prompting and fading turns" allowfullscreen></iframe>
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="mb-1">Prompting and Fading Turns</h6>
+                                        <small class="text-muted">6 min · RBT walkthrough</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm hover-lift h-100">
+                                    <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                        <iframe src="https://www.youtube.com/embed/zpOULjyy-n8?rel=0" title="Generalizing to peers" allowfullscreen></iframe>
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="mb-1">Generalizing to Peers</h6>
+                                        <small class="text-muted">5 min · Classroom example</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Worksheets-->
+                        <h4 class="mb-4">Practice Worksheets</h4>
+                        <p class="mb-4 text-muted">
+                            Printable worksheet sets for practicing this milestone at home or in session. Each
+                            set increases slightly in difficulty.
+                        </p>
+                        <div class="row mb-6 g-4">
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm hover-lift h-100 p-4 text-center">
+                                    <div class="size-4x mx-auto bg-primary-subtle rounded-circle mb-3 d-flex align-items-center justify-content-center">
+                                        <span class="material-icons align-middle fs-1 text-primary">description</span>
+                                    </div>
+                                    <h6 class="mb-2">Set A · Starter Prompts</h6>
+                                    <p class="text-body-secondary small mb-3">
+                                        Picture-supported topic cards to launch a first conversational turn.
+                                    </p>
+                                    <a href="#!" class="btn btn-sm btn-outline-primary mt-auto">
+                                        <span class="material-icons align-middle fs-6 me-1">download</span> Download PDF
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm hover-lift h-100 p-4 text-center">
+                                    <div class="size-4x mx-auto bg-info-subtle rounded-circle mb-3 d-flex align-items-center justify-content-center">
+                                        <span class="material-icons align-middle fs-1 text-info">description</span>
+                                    </div>
+                                    <h6 class="mb-2">Set B · Turn-Taking Scripts</h6>
+                                    <p class="text-body-secondary small mb-3">
+                                        Fill-in-the-blank scripts for practicing a full three-turn exchange.
+                                    </p>
+                                    <a href="#!" class="btn btn-sm btn-outline-primary mt-auto">
+                                        <span class="material-icons align-middle fs-6 me-1">download</span> Download PDF
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm hover-lift h-100 p-4 text-center">
+                                    <div class="size-4x mx-auto bg-success-subtle rounded-circle mb-3 d-flex align-items-center justify-content-center">
+                                        <span class="material-icons align-middle fs-1 text-success">description</span>
+                                    </div>
+                                    <h6 class="mb-2">Set C · Peer Generalization</h6>
+                                    <p class="text-body-secondary small mb-3">
+                                        Open-ended topic cards for practicing the skill with a peer or sibling.
+                                    </p>
+                                    <a href="#!" class="btn btn-sm btn-outline-primary mt-auto">
+                                        <span class="material-icons align-middle fs-6 me-1">download</span> Download PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Feedback form-->
+                        <div class="card border-0 shadow hover-lift">
+                            <div class="card-body p-4 p-lg-5">
+                                <h4 class="mb-2">Log Your Feedback</h4>
+                                <p class="text-muted mb-4">
+                                    Let us know how much practice it took for your child to master this
+                                    milestone. This helps us fine-tune the program for other families.
+                                </p>
+                                <form id="milestone_feedback">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-4">
+                                            <label class="h6" for="feedback_child_name">Child <span class="text-danger">*</span></label>
+                                            <select id="feedback_child_name" name="feedback_child_name" class="form-select form-select-lg" required>
+                                                <option value="" selected disabled>Choose a child</option>
+                                                <option value="leon">Leon</option>
+                                                <option value="grace">Grace</option>
+                                                <option value="mia">Mia</option>
+                                                <option value="noah">Noah</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-4">
+                                            <label class="h6" for="feedback_sessions">Number of sessions to mastery <span class="text-danger">*</span></label>
+                                            <input type="number" min="1" id="feedback_sessions" name="feedback_sessions" class="form-control form-control-lg" placeholder="e.g. 12" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="h6 mb-2 d-block">How much exercise/practice did it take to master this milestone? <span class="text-danger">*</span></label>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <input type="radio" class="btn-check" name="feedback_effort" id="effort_low" value="low" autocomplete="off" required>
+                                            <label class="btn btn-outline-primary" for="effort_low">A little practice</label>
+
+                                            <input type="radio" class="btn-check" name="feedback_effort" id="effort_medium" value="medium" autocomplete="off">
+                                            <label class="btn btn-outline-primary" for="effort_medium">Moderate practice</label>
+
+                                            <input type="radio" class="btn-check" name="feedback_effort" id="effort_high" value="high" autocomplete="off">
+                                            <label class="btn btn-outline-primary" for="effort_high">A lot of practice</label>
+
+                                            <input type="radio" class="btn-check" name="feedback_effort" id="effort_extensive" value="extensive" autocomplete="off">
+                                            <label class="btn btn-outline-primary" for="effort_extensive">Extensive / ongoing</label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-4">
+                                            <label class="h6" for="feedback_minutes">Average practice time per session (minutes) <span class="text-danger">*</span></label>
+                                            <input type="number" min="1" max="180" id="feedback_minutes" name="feedback_minutes" class="form-control form-control-lg" placeholder="e.g. 20" required>
+                                        </div>
+                                        <div class="col-md-6 mb-4">
+                                            <label class="h6 mb-2 d-block">Rate how easy this milestone was to teach <span class="text-danger">*</span></label>
+                                            <div class="star-rating">
+                                                <input type="radio" name="feedback_rating" id="rating_5" value="5">
+                                                <label for="rating_5" title="5 stars"><span class="material-icons">star</span></label>
+                                                <input type="radio" name="feedback_rating" id="rating_4" value="4">
+                                                <label for="rating_4" title="4 stars"><span class="material-icons">star</span></label>
+                                                <input type="radio" name="feedback_rating" id="rating_3" value="3">
+                                                <label for="rating_3" title="3 stars"><span class="material-icons">star</span></label>
+                                                <input type="radio" name="feedback_rating" id="rating_2" value="2">
+                                                <label for="rating_2" title="2 stars"><span class="material-icons">star</span></label>
+                                                <input type="radio" name="feedback_rating" id="rating_1" value="1">
+                                                <label for="rating_1" title="1 star"><span class="material-icons">star</span></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="h6" for="feedback_notes">Notes for other families or the program team</label>
+                                        <textarea id="feedback_notes" name="feedback_notes" rows="4" class="form-control" placeholder="What helped? What was hard? Any tips that worked?"></textarea>
+                                    </div>
+                                    <div class="errorTxt mb-3"></div>
+                                    <button type="submit" class="btn btn-lg btn-primary">
+                                        <span class="material-icons align-middle me-1 fs-5">send</span> Submit Feedback
+                                    </button>
+                                    <div id="feedback_success" class="alert alert-success mt-4 d-none">
+                                        <span class="material-icons align-middle me-2">check_circle</span>
+                                        Thanks! Your feedback has been recorded.
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+          <!-- Back to Top button -->
+          <a data-tippy-placement="left" data-tippy-content="Scroll to Top" href="#" class="toTop btn text-body bg-primary-subtle border-0 p-0 size-3x shadow d-flex align-items-center justify-content-center">
+            <span class="material-icons align-middle">
+                arrow_upward
+                </span>
+                </a>
+          <!--Footer Start-->
+
+        <!--::Footer default-->
+        <footer class="footer border-top position-relative">
+            <div class="container pt-8 pb-5 pt-lg-11">
+                <div class="row justify-content-between">
+                    <div class="col-md-5 col-xl-4 mb-5">
+                        <div class="row mb-5">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div
+                                        class="flex-shrink-0 size-3x bg-primary text-white d-flex align-items-center justify-content-center rounded-pill me-3">
+                                        <span class="material-icons fs-3 align-middle">groups</span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-1">5</h4>
+                                        <div class="text-muted small">Development tracks</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div
+                                        class="flex-shrink-0 size-3x text-bg-success d-flex align-items-center justify-content-center rounded-pill me-3">
+                                        <span class="material-icons fs-3 align-middle">flag</span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-1">21</h4>
+                                        <div class="text-muted small">Total milestones</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="mb-3">Questions about a milestone?</h5>
+                        <p class="mb-0 text-muted">Reach out any time at <a href="mailto:admin@hopeinsteps.com">admin@hopeinsteps.com</a></p>
+                    </div>
+                    <div class="col-md-7 col-lg-6 mb-5">
+                        <h5 class="mb-4">Join Now For Early Access</h5>
+                        <p class="mb-4">
+                            Join our mailing list to stay in the loop with new skill builders, learning paths, and tips for supporting every learner's next step.
+                        </p>
+                        <form>
+                            <div class="position-relative d-flex flex-column flex-md-row">
+                                <input type="text" class="form-control mb-2 mb-md-0 me-md-2" placeholder="Your work email" required>
+                                <button type="submit" class="btn btn-primary flex-shrink-0">I'm In</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <hr class="mt-0 mb-6">
+                <div class="row">
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Skill Builders</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#!">Language</a></li>
+                            <li><a href="#!">Cognitive</a></li>
+                            <li><a href="#!">Social-Emotional</a></li>
+                            <li><a href="#!">Motor Skills</a></li>
+                            <li><a href="#!">Behavior</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Profile</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#!">Children</a></li>
+                            <li><a href="#!">Practise</a></li>
+                            <li><a href="#!">Respond</a></li>
+                            <li><a href="#!">Settings</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Resources</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="resource-help-center.html">Help center</a></li>
+                            <li><a href="resource-blog.html">Articles</a></li>
+                            <li><a href="#!">Partners</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Company</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#!">About</a></li>
+                            <li><a href="#!">Career</a></li>
+                            <li><a href="#!">Privacy</a></li>
+                            <li><a href="#!">Terms &amp; conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="mt-0 mb-5">
+                <span class="d-block lh-sm small text-muted">© Copyright
+                    <script>
+                        document.write(new Date().getFullYear())
+                    </script>. Hope In Steps
+                </span>
+            </div>
+        </footer>
+        <!--script-->
+        <script src="assets/js/theme.bundle.min.js"></script>
+        <!--jquery-validation-->
+        <script src="assets/vendor/node_modules/js/jquery.min.js"></script>
+        <script src="assets/vendor/node_modules/js/jquery.validate.min.js"></script>
+        <script>
+            $("#milestone_feedback").validate({
+                validClass: "is-success",
+                errorClass: "is-error",
+                rules: {
+                    feedback_child_name: {
+                        required: true
+                    },
+                    feedback_sessions: {
+                        required: true,
+                        number: true,
+                        min: 1
+                    },
+                    feedback_effort: {
+                        required: true
+                    },
+                    feedback_minutes: {
+                        required: true,
+                        number: true,
+                        min: 1
+                    },
+                    feedback_rating: {
+                        required: true
+                    }
+                },
+                messages: {
+                    feedback_child_name: {
+                        required: "Please choose a child"
+                    },
+                    feedback_sessions: {
+                        required: "Please enter the number of sessions to mastery"
+                    },
+                    feedback_effort: {
+                        required: "Please select how much practice it took"
+                    },
+                    feedback_minutes: {
+                        required: "Please enter the average practice time"
+                    },
+                    feedback_rating: {
+                        required: "Please choose a star rating"
+                    }
+                },
+                errorElement: 'label',
+                errorLabelContainer: '.errorTxt',
+                submitHandler: function (form) {
+                    document.getElementById('feedback_success').classList.remove('d-none');
+                    form.reset();
+                    return false;
+                }
+            });
+        </script>
+    </body>
+
+</html>

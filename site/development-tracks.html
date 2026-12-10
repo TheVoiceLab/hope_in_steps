@@ -1,0 +1,516 @@
+
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Development Tracks | Hope In Steps</title>
+        <!--Favicon-->
+        <link rel="icon" href="assets/img/favicon.ico" type="image/ico">
+        <!--Google Fonts-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <!--Material symbols Icons-->
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <!--Aos Animations-->
+        <link href="assets/vendor/node_modules/css/aos.css" rel="stylesheet">
+        <!--Main Style-->
+        <link href="assets/css/theme.min.css" rel="stylesheet">
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-transparent navbar-sticky navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                  <img src="assets/img/logo.svg" alt="" class="img-fluid logo-light">
+                  <img src="assets/img/logo-white.svg" alt="" class="img-fluid logo-dark">
+                </a>
+
+              <ul class="d-flex order-lg-last ms-auto flex-row navbar-nav align-items-center">
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="resourcesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Resources
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="resourcesDropdown">
+                    <li><a class="dropdown-item" href="resource-help-center.html">Help Center</a></li>
+                    <li><a class="dropdown-item" href="resource-blog.html">Articles</a></li>
+                  </ul>
+                </li>
+
+                <!--:Dark Mode:-->
+                <li class="nav-item dropdown ms-3">
+                  <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" id="bs-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static">
+                    <span class="theme-icon-active d-flex align-items-center">
+                      <span class="material-icons align-middle">lightbulb</span>
+                    </span>
+                  </a>
+                  <!--:Dark Mode Options:-->
+                  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bs-theme" style="--bs-dropdown-min-width: 9rem;">
+                    <li class="mb-1">
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">lightbulb</span>
+                        </span>
+                        Light
+                      </button>
+                    </li>
+                    <li class="mb-1">
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">dark_mode</span>
+                        </span>
+                        Dark
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto">
+                        <span class="theme-icon d-flex align-items-center">
+                          <span class="material-icons align-middle me-2">invert_colors</span>
+                        </span>
+                        Auto
+                      </button>
+                    </li>
+                  </ul>
+                </li>
+
+                <li class="nav-item ms-3">
+                  <a href="#!" class="btn btn-outline-primary">Login</a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
+        <!--Title bar-->
+        <section class="position-relative bg-style-1 overflow-hidden">
+            <div class="container position-relative pt-10 pt-lg-12 pb-8 pb-lg-9">
+                <div class="row pt-lg-5 pb-4 align-items-center">
+                    <div class="col-lg-8 mx-auto text-center">
+
+                        <h1 class="mb-4 display-4">Development Tracks</h1>
+                        <p class="mb-0 px-lg-12 lead">
+                            Every learner grows along several tracks at once. Explore each one below to see the
+                            milestones that make up the path, and where a learner currently stands.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Content: Tracks & Milestones-->
+        <section class="position-relative">
+            <div class="container pb-8 pb-lg-11 mt-n6 position-relative">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+
+                        <!--Track-->
+                        <div class="card hover-lift mb-4 border-0 shadow">
+                            <div class="accordion-item border-0">
+                                <div class="accordion-header" id="trackLanguage">
+                                    <button class="accordion-button p-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLanguage" aria-expanded="true">
+                                        <div class="d-flex align-items-center flex-grow-1">
+                                            <div class="flex-shrink-0 size-4x rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3">
+                                                <span class="material-icons fs-3 align-middle">record_voice_over</span>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1">Language</h5>
+                                                <small class="text-muted">Communication, vocabulary & conversation</small>
+                                            </div>
+                                            <span class="badge bg-success-subtle text-success fs-6 me-3">3 / 5 complete</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div id="collapseLanguage" class="accordion-collapse collapse show" aria-labelledby="trackLanguage">
+                                    <div class="accordion-body px-4 pb-4">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Follows one-step directions</h6>
+                                                    <small class="text-muted">Responds to a single verbal instruction without a visual prompt.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Uses 2–3 word phrases</h6>
+                                                    <small class="text-muted">Combines words to request, label, or comment.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Answers "wh-" questions</h6>
+                                                    <small class="text-muted">Responds appropriately to who, what, where, and when.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-warning me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Engages in back-and-forth conversation</h6>
+                                                    <small class="text-muted">Maintains 3+ conversational turns on a shared topic.</small>
+                                                </div>
+                                                <span class="badge bg-warning-subtle text-warning flex-shrink-0">In progress</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons opacity-25 me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Retells a short story in sequence</h6>
+                                                    <small class="text-muted">Recounts beginning, middle, and end using key details.</small>
+                                                </div>
+                                                <span class="badge bg-body-secondary text-body flex-shrink-0">Not started</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Track-->
+                        <div class="card hover-lift mb-4 border-0 shadow">
+                            <div class="accordion-item border-0">
+                                <div class="accordion-header" id="trackCognitive">
+                                    <button class="accordion-button collapsed p-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCognitive" aria-expanded="false">
+                                        <div class="d-flex align-items-center flex-grow-1">
+                                            <div class="flex-shrink-0 size-4x rounded-circle bg-info text-white d-flex align-items-center justify-content-center me-3">
+                                                <span class="material-icons fs-3 align-middle">psychology</span>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1">Cognitive Skills</h5>
+                                                <small class="text-muted">Problem solving, matching & reasoning</small>
+                                            </div>
+                                            <span class="badge bg-warning-subtle text-warning fs-6 me-3">2 / 4 complete</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div id="collapseCognitive" class="accordion-collapse collapse" aria-labelledby="trackCognitive">
+                                    <div class="accordion-body px-4 pb-4">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Matches shapes and colors</h6>
+                                                    <small class="text-muted">Sorts identical items into matching sets.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Completes simple puzzles</h6>
+                                                    <small class="text-muted">Assembles 4–6 piece puzzles independently.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-warning me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Understands cause and effect</h6>
+                                                    <small class="text-muted">Predicts the outcome of a simple action.</small>
+                                                </div>
+                                                <span class="badge bg-warning-subtle text-warning flex-shrink-0">In progress</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons opacity-25 me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Sorts objects by category</h6>
+                                                    <small class="text-muted">Groups items by function or class rather than by appearance.</small>
+                                                </div>
+                                                <span class="badge bg-body-secondary text-body flex-shrink-0">Not started</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Track-->
+                        <div class="card hover-lift mb-4 border-0 shadow">
+                            <div class="accordion-item border-0">
+                                <div class="accordion-header" id="trackSocial">
+                                    <button class="accordion-button collapsed p-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSocial" aria-expanded="false">
+                                        <div class="d-flex align-items-center flex-grow-1">
+                                            <div class="flex-shrink-0 size-4x rounded-circle bg-danger text-white d-flex align-items-center justify-content-center me-3">
+                                                <span class="material-icons fs-3 align-middle">diversity_3</span>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1">Social-Emotional</h5>
+                                                <small class="text-muted">Play, emotions & peer interaction</small>
+                                            </div>
+                                            <span class="badge bg-body-secondary text-body fs-6 me-3">1 / 4 complete</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div id="collapseSocial" class="accordion-collapse collapse" aria-labelledby="trackSocial">
+                                    <div class="accordion-body px-4 pb-4">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Takes turns during play</h6>
+                                                    <small class="text-muted">Waits and shares materials during a shared activity.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-warning me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Recognizes emotions in self and others</h6>
+                                                    <small class="text-muted">Labels basic emotions from facial expressions or context.</small>
+                                                </div>
+                                                <span class="badge bg-warning-subtle text-warning flex-shrink-0">In progress</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons opacity-25 me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Initiates play with peers</h6>
+                                                    <small class="text-muted">Approaches a peer and starts a shared activity.</small>
+                                                </div>
+                                                <span class="badge bg-body-secondary text-body flex-shrink-0">Not started</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons opacity-25 me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Manages transitions calmly</h6>
+                                                    <small class="text-muted">Moves between activities with minimal support.</small>
+                                                </div>
+                                                <span class="badge bg-body-secondary text-body flex-shrink-0">Not started</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Track-->
+                        <div class="card hover-lift mb-4 border-0 shadow">
+                            <div class="accordion-item border-0">
+                                <div class="accordion-header" id="trackMotor">
+                                    <button class="accordion-button collapsed p-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotor" aria-expanded="false">
+                                        <div class="d-flex align-items-center flex-grow-1">
+                                            <div class="flex-shrink-0 size-4x rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3">
+                                                <span class="material-icons fs-3 align-middle">front_hand</span>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1">Motor Skills</h5>
+                                                <small class="text-muted">Fine motor control & coordination</small>
+                                            </div>
+                                            <span class="badge bg-success-subtle text-success fs-6 me-3">4 / 4 complete</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div id="collapseMotor" class="accordion-collapse collapse" aria-labelledby="trackMotor">
+                                    <div class="accordion-body px-4 pb-4">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Holds a writing utensil correctly</h6>
+                                                    <small class="text-muted">Uses a tripod or adapted functional grasp.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Uses scissors with control</h6>
+                                                    <small class="text-muted">Cuts along a straight line within a half-inch.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Completes multi-step motor tasks</h6>
+                                                    <small class="text-muted">Sequences actions like stacking, threading, or building.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Maintains balance during activities</h6>
+                                                    <small class="text-muted">Stands, walks, and shifts weight without support.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Track-->
+                        <div class="card hover-lift mb-4 border-0 shadow">
+                            <div class="accordion-item border-0">
+                                <div class="accordion-header" id="trackBehavior">
+                                    <button class="accordion-button collapsed p-4" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBehavior" aria-expanded="false">
+                                        <div class="d-flex align-items-center flex-grow-1">
+                                            <div class="flex-shrink-0 size-4x rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3">
+                                                <span class="material-icons fs-3 align-middle">emoji_events</span>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1">Behavior &amp; Independence</h5>
+                                                <small class="text-muted">Routines, requests & self-management</small>
+                                            </div>
+                                            <span class="badge bg-warning-subtle text-warning fs-6 me-3">2 / 4 complete</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div id="collapseBehavior" class="accordion-collapse collapse" aria-labelledby="trackBehavior">
+                                    <div class="accordion-body px-4 pb-4">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Follows classroom routine independently</h6>
+                                                    <small class="text-muted">Completes the daily schedule without redirection.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-success me-3 flex-shrink-0">check_circle</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Requests help appropriately</h6>
+                                                    <small class="text-muted">Uses words or a visual card to ask for assistance.</small>
+                                                </div>
+                                                <span class="badge bg-success-subtle text-success flex-shrink-0">Mastered</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons text-warning me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Completes tasks without prompting</h6>
+                                                    <small class="text-muted">Finishes an assigned activity start to finish, unaided.</small>
+                                                </div>
+                                                <span class="badge bg-warning-subtle text-warning flex-shrink-0">In progress</span>
+                                            </li>
+                                            <li class="list-group-item bg-transparent px-0 d-flex align-items-start">
+                                                <span class="material-icons opacity-25 me-3 flex-shrink-0">radio_button_unchecked</span>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1">Uses replacement behaviors</h6>
+                                                    <small class="text-muted">Chooses a taught alternative in place of a challenging behavior.</small>
+                                                </div>
+                                                <span class="badge bg-body-secondary text-body flex-shrink-0">Not started</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+          <!-- Back to Top button -->
+          <a data-tippy-placement="left" data-tippy-content="Scroll to Top" href="#" class="toTop btn text-body bg-primary-subtle border-0 p-0 size-3x shadow d-flex align-items-center justify-content-center">
+            <span class="material-icons align-middle">
+                arrow_upward
+                </span>
+                </a>
+          <!--Footer Start-->
+
+        <!--::Footer default-->
+        <footer class="footer border-top position-relative">
+            <div class="container pt-8 pb-5 pt-lg-11">
+                <div class="row justify-content-between">
+                    <div class="col-md-5 col-xl-4 mb-5">
+                        <div class="row mb-5">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div
+                                        class="flex-shrink-0 size-3x bg-primary text-white d-flex align-items-center justify-content-center rounded-pill me-3">
+                                        <span class="material-icons fs-3 align-middle">groups</span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-1">5</h4>
+                                        <div class="text-muted small">Development tracks</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <div
+                                        class="flex-shrink-0 size-3x text-bg-success d-flex align-items-center justify-content-center rounded-pill me-3">
+                                        <span class="material-icons fs-3 align-middle">flag</span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h4 class="mb-1">21</h4>
+                                        <div class="text-muted small">Total milestones</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="mb-3">Questions about a track?</h5>
+                        <p class="mb-0 text-muted">Reach out any time at <a href="mailto:admin@hopeinsteps.com">admin@hopeinsteps.com</a></p>
+                    </div>
+                    <div class="col-md-7 col-lg-6 mb-5">
+                        <h5 class="mb-4">Join Now For Early Access</h5>
+                        <p class="mb-4">
+                            Join our mailing list to stay in the loop with new skill builders, learning paths, and tips for supporting every learner's next step.
+                        </p>
+                        <form>
+                            <div class="position-relative d-flex flex-column flex-md-row">
+                                <input type="text" class="form-control mb-2 mb-md-0 me-md-2" placeholder="Your work email" required>
+                                <button type="submit" class="btn btn-primary flex-shrink-0">I'm In</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <hr class="mt-0 mb-6">
+                <div class="row">
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Skill Builders</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#!">Language</a></li>
+                            <li><a href="#!">Cognitive</a></li>
+                            <li><a href="#!">Social-Emotional</a></li>
+                            <li><a href="#!">Motor Skills</a></li>
+                            <li><a href="#!">Behavior</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Profile</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#!">Children</a></li>
+                            <li><a href="#!">Practise</a></li>
+                            <li><a href="#!">Respond</a></li>
+                            <li><a href="#!">Settings</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Resources</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="resource-help-center.html">Help center</a></li>
+                            <li><a href="resource-blog.html">Articles</a></li>
+                            <li><a href="#!">Partners</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 mb-5">
+                        <h5 class="mb-4">Company</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="#!">About</a></li>
+                            <li><a href="#!">Career</a></li>
+                            <li><a href="#!">Privacy</a></li>
+                            <li><a href="#!">Terms &amp; conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="mt-0 mb-5">
+                <span class="d-block lh-sm small text-muted">© Copyright
+                    <script>
+                        document.write(new Date().getFullYear())
+                    </script>. Hope In Steps
+                </span>
+            </div>
+        </footer>
+        <!--script-->
+        <script src="assets/js/theme.bundle.min.js"></script>
+    </body>
+
+</html>

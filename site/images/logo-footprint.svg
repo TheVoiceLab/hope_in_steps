@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hope In Steps footprint logo">
+	<defs>
+		<!-- White face with a faint cool tint toward the heel so it still reads as a surface. -->
+		<linearGradient id="his-face" gradientUnits="userSpaceOnUse" x1="20" y1="4" x2="44" y2="61">
+			<stop offset="0%"   stop-color="#ffffff" />
+			<stop offset="70%"  stop-color="#f7f8fa" />
+			<stop offset="100%" stop-color="#e9ecf0" />
+		</linearGradient>
+		<!-- Gunmetal rim: light at the top-left, dark at the bottom-right, like polished metal. -->
+		<linearGradient id="his-rim" gradientUnits="userSpaceOnUse" x1="20" y1="4" x2="44" y2="61">
+			<stop offset="0%"   stop-color="#9aa1ab" />
+			<stop offset="45%"  stop-color="#4a515b" />
+			<stop offset="100%" stop-color="#1f2328" />
+		</linearGradient>
+		<!-- Dark metallic drop shadow. -->
+		<filter id="his-shadow" x="-30%" y="-20%" width="160%" height="140%" color-interpolation-filters="sRGB">
+			<feDropShadow dx="1.1" dy="1.6" stdDeviation="1.1" flood-color="#2a2f36" flood-opacity="0.55" />
+		</filter>
+	</defs>
+
+	<g transform="translate(32 32) scale(0.94) translate(-34 -32)" filter="url(#his-shadow)">
+		<g fill="url(#his-face)" stroke="url(#his-rim)" stroke-width="0.9" stroke-linejoin="round">
+			<!-- Sole: wider at the ball, narrow arch on the inner (left) side, tapered heel. -->
+			<path d="M22.5 23C22.5 17.5 27.5 15 32.5 15C38 15 42 18 42 23.5C42 29.5 40 33.5 39.5 38.5C39 43.5 40 47 39.5 51.5C39 57.5 35.5 60.5 31 60.5C26.5 60.5 23.5 57.5 24 52C24.5 47 28 43 28 37.5C28 32.5 22.5 29.5 22.5 23Z" />
+
+			<!-- Toes: graduated sizes along a natural curve, big toe on the inside. -->
+			<ellipse cx="25.2" cy="9.3" rx="3.6" ry="4.3" transform="rotate(-8 25.2 9.3)" />
+			<circle cx="32" cy="7" r="2.6" />
+			<circle cx="37.3" cy="8.1" r="2.3" />
+			<circle cx="41.5" cy="10.8" r="2" />
+			<circle cx="44.6" cy="14.4" r="1.7" />
+		</g>
+	</g>
+</svg>

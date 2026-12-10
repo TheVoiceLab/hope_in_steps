@@ -1,0 +1,37 @@
+/* Compact overrides for the Hope In Steps content pages (Editorial theme).
+   Loaded after main.css. Tightens type scale and vertical spacing. */
+
+body, input, select, textarea { font-size: 11pt; line-height: 1.6; }
+@media screen and (max-width: 1280px) {
+  body, input, select, textarea { font-size: 10pt; }
+}
+
+h1 { font-size: 2.4em; line-height: 1.25; margin: 0 0 0.4em 0; }
+h2 { font-size: 1.45em; }
+h3 { font-size: 1.15em; }
+p { margin: 0 0 1.1em 0; }
+hr.major { margin: 1.75em 0; }
+header.major > :last-child { margin: 0 0 1.25em 0; }
+header.main > :last-child { margin: 0 0 0.75em 0; }
+
+/* Narrower reading column and less padding around each section. */
+#main > .inner { padding: 0 3em 0.1em 3em; max-width: 72em; }
+#main > .inner > section { padding: 2.5em 0 1.5em 0; }
+
+/* The banner no longer has an image beside it, so let the text use the full width. */
+#banner { padding: 2.5em 0 1.5em 0; }
+#banner .content { width: 100%; }
+
+#sidebar > .inner > * { margin: 0 0 2em 0; padding: 0 0 2em 0; }
+
+.team-card .head { width: 3.5em; height: 3.5em; }
+
+/* Header top padding leaves room for the sidebar toggle on smaller screens, so only tighten it on wide ones. */
+@media screen and (min-width: 1281px) {
+  #header { padding-top: 2.25em; }
+}
+@media screen and (max-width: 736px) {
+  #main > .inner { padding: 0 1.5em 0.1em 1.5em; }
+  #main > .inner > section { padding: 2em 0 1em 0; }
+  h1 { font-size: 1.8em; }
+}

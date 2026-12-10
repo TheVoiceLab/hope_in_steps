@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Hope In Steps</title>
+<meta name="theme-color" content="#b84e30">
+<link rel="icon" type="image/svg+xml" href="/images/logo-footprint.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Outfit:wght@500..800&display=swap">
+<style>
+  :root {
+    --brand: #b84e30;
+    --brand-strong: #a8442a;
+    --ink: #111111;
+    --muted: #5c5c5c;
+    --paper: #ffffff;
+    --line: #d8d8dd;
+    --shadow-brand: 0 10px 24px -10px rgba(184, 78, 48, 0.5);
+    --shadow-brand-lg: 0 16px 34px -10px rgba(184, 78, 48, 0.62);
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .splash {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2rem 1.5rem 8rem;
+  }
+  .splash-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .splash-content {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.4rem;
+    width: min(44rem, 100%);
+    animation: rise 0.9s var(--ease) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  .splash-logo {
+    width: 92px;
+    height: 92px;
+    padding: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 8px 24px -12px rgba(17, 17, 17, 0.35);
+  }
+  .splash-title {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(2.3rem, 9vw, 5.2rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    color: var(--brand);
+  }
+  .splash-title span { color: var(--ink); }
+  .splash-copy {
+    margin: 0;
+    max-width: min(34rem, 100%);
+    color: var(--muted);
+    font-size: clamp(1rem, 2.4vw, 1.18rem);
+    line-height: 1.65;
+  }
+  .providers {
+    display: grid;
+    gap: 0.85rem;
+    justify-items: center;
+    margin-top: 0.6rem;
+  }
+  .splash-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-width: min(22rem, 100%);
+    padding: 1.05rem 2.4rem;
+    border: 2px solid var(--brand);
+    border-radius: 999px;
+    background: var(--brand);
+    color: #ffffff;
+    font-family: "Outfit", sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: var(--shadow-brand);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .splash-button.secondary {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--brand);
+    box-shadow: none;
+  }
+  .splash-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s ease;
+  }
+  .splash-button:hover,
+  .splash-button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-brand-lg);
+  }
+  .splash-button:focus-visible { outline: 3px solid rgba(184, 78, 48, 0.35); outline-offset: 3px; }
+  .splash-button:hover svg,
+  .splash-button:focus-visible svg { transform: translateX(4px); }
+  .notice {
+    margin: 0;
+    padding: 0.75rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .notice.error { border-color: #f3c2cc; background: #fff1f2; color: #b0122f; }
+  .splash-foot {
+    position: absolute;
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 0.35rem;
+    padding: 0 1rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .splash-foot p { margin: 0.2rem 0 0; }
+  .splash-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.1rem; }
+  .splash-foot a { color: var(--brand); text-decoration: none; }
+  .splash-foot a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    .splash-content { animation: none; }
+    .splash-button, .splash-button svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="splash" aria-labelledby="title">
+  <canvas id="net" class="splash-canvas" aria-hidden="true"></canvas>
+
+  <div class="splash-content">
+    <img class="splash-logo" src="/images/logo-footprint.svg" alt="" aria-hidden="true" width="92" height="92">
+    <h1 id="title" class="splash-title">HOPE IN <span>STEPS</span></h1>
+    <p class="splash-copy">Helping every child take the next step. Sign in to continue.</p>
+    {{ERROR}}
+    <div class="providers">
+      {{PROVIDERS}}
+    </div>
+  </div>
+
+  <footer class="splash-foot">
+    <nav aria-label="About and policies">
+      <a href="/home.html">About Hope In Steps</a>
+      <a href="/how-it-works.html">How it works</a>
+      <a href="/donate.html">Donate</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <nav aria-label="Legal">
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/childrens-privacy.html">Children's Privacy</a>
+      <a href="/terms-of-use.html">Terms of Use</a>
+      <a href="/cookie-policy.html">Cookie Policy</a>
+      <a href="/accessibility.html">Accessibility</a>
+    </nav>
+    <p>&copy; Hope In Steps &middot; 501(c)(3) nonprofit &middot; EIN 42-3448052</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // Layered "neural network" background: nodes arranged in columns like a
+  // feed-forward net, drifting slightly, with signals travelling along edges.
+  const canvas = document.getElementById("net");
+  const ctx = canvas.getContext("2d");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const BRAND = "184, 78, 48";
+  const INK = "17, 17, 17";
+
+  let w = 0, h = 0, layers = [], edges = [], pulses = [], last = 0;
+
+  function build() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cols = w < 640 ? 4 : w < 1100 ? 6 : 7;
+    const marginX = w * 0.06;
+    layers = [];
+    for (let c = 0; c < cols; c++) {
+      const count = 3 + Math.floor(Math.random() * (h < 600 ? 3 : 5));
+      const x = marginX + (c * (w - 2 * marginX)) / (cols - 1);
+      const nodes = [];
+      for (let i = 0; i < count; i++) {
+        const y = h * 0.12 + ((i + 0.5) * (h * 0.76)) / count;
+        nodes.push({
+          bx: x + (Math.random() - 0.5) * 40,
+          by: y + (Math.random() - 0.5) * 30,
+          x: 0, y: 0,
+          phase: Math.random() * Math.PI * 2,
+          r: 2.4 + Math.random() * 2.2,
+          glow: 0,
+        });
+      }
+      layers.push(nodes);
+    }
+
+    edges = [];
+    for (let c = 0; c < layers.length - 1; c++) {
+      for (const a of layers[c]) {
+        for (const b of layers[c + 1]) {
+          if (Math.random() < 0.7) edges.push({ a, b, weight: 0.25 + Math.random() * 0.75 });
+        }
+      }
+    }
+    pulses = [];
+    place(0);
+  }
+
+  function place(t) {
+    for (const nodes of layers) {
+      for (const n of nodes) {
+        n.x = n.bx + Math.sin(t * 0.0004 + n.phase) * 6;
+        n.y = n.by + Math.cos(t * 0.0005 + n.phase) * 8;
+      }
+    }
+  }
+
+  function spawn() {
+    // Start a signal at a random input-side edge; it hops forward on arrival.
+    const starts = edges.filter(e => layers[0].includes(e.a));
+    if (starts.length) pulses.push({ edge: starts[Math.floor(Math.random() * starts.length)], p: 0 });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const e of edges) {
+      ctx.strokeStyle = `rgba(${INK}, ${0.05 + e.weight * 0.07})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(e.a.x, e.a.y);
+      ctx.lineTo(e.b.x, e.b.y);
+      ctx.stroke();
+    }
+
+    for (const s of pulses) {
+      const { a, b } = s.edge;
+      const x = a.x + (b.x - a.x) * s.p;
+      const y = a.y + (b.y - a.y) * s.p;
+      const tx = a.x + (b.x - a.x) * Math.max(0, s.p - 0.18);
+      const ty = a.y + (b.y - a.y) * Math.max(0, s.p - 0.18);
+      ctx.strokeStyle = `rgba(${BRAND}, 0.55)`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      ctx.fillStyle = `rgba(${BRAND}, 0.9)`;
+      ctx.beginPath();
+      ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (const nodes of layers) {
+      for (const n of nodes) {
+        if (n.glow > 0.01) {
+          ctx.fillStyle = `rgba(${BRAND}, ${0.18 * n.glow})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + 9 * n.glow, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = n.glow > 0.05 ? `rgba(${BRAND}, ${0.5 + 0.5 * n.glow})` : `rgba(${INK}, 0.28)`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+  }
+
+  function step(t) {
+    const dt = Math.min(t - (last || t), 50);
+    last = t;
+    place(t);
+
+    if (pulses.length < 18 && Math.random() < 0.06) spawn();
+    const next = [];
+    for (const s of pulses) {
+      s.p += dt * 0.0011;
+      if (s.p < 1) { next.push(s); continue; }
+      const node = s.edge.b;
+      node.glow = 1;
+      // Fire forward along one or two outgoing edges.
+      const out = edges.filter(e => e.a === node);
+      const fan = Math.random() < 0.35 ? 2 : 1;
+      for (let i = 0; i < fan && out.length; i++) {
+        next.push({ edge: out[Math.floor(Math.random() * out.length)], p: 0 });
+      }
+    }
+    pulses = next.slice(0, 40);
+    for (const nodes of layers) for (const n of nodes) n.glow *= 0.94;
+
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { build(); if (reduceMotion) draw(); }, 150);
+  });
+
+  build();
+  if (reduceMotion) draw();
+  else requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
