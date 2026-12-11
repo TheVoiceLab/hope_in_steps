@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     site_dir: Path
     protected_pages: str = "profile.html"
+    # Folder that the "file" paths in site/data/skills.json are relative to. Book PDFs stay here,
+    # outside SITE_DIR, and are served one page range at a time by /api/books/{id}/pages.
+    books_dir: Path | None = None
 
     entra_client_id: str = ""
     entra_client_secret: str = ""
@@ -25,6 +28,10 @@ class Settings(BaseSettings):
     external_tenant_name: str = ""
     external_client_id: str = ""
     external_client_secret: str = ""
+
+    # Supabase Auth (email-code sign-in). Project URL and publishable key from Project Settings > API.
+    supabase_url: str = ""
+    supabase_publishable_key: str = ""
 
     @property
     def protected_list(self) -> list[str]:

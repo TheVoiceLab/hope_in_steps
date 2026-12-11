@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills dashboard | Hope In Steps</title>
+<meta name="theme-color" content="#b84e30">
+<link rel="icon" type="image/svg+xml" href="/images/logo-footprint.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Outfit:wght@500..800&display=swap">
+<link rel="stylesheet" href="/assets/css/dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/dashboard.html">
+    <img src="/images/logo-footprint.svg" alt="" width="34" height="34">
+    <span>HOPE IN <b>STEPS</b></span>
+  </a>
+  <div id="child-switcher" class="child-switcher" aria-label="Child"></div>
+  <nav class="topnav" aria-label="Site">
+    <a href="/home.html">About</a>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/logout" class="signout">Sign out</a>
+  </nav>
+</header>
+
+<dialog id="child-dialog" class="child-dialog" aria-labelledby="child-dialog-title">
+  <form id="child-form" novalidate>
+    <h2 id="child-dialog-title">Add a child</h2>
+    <p class="dialog-note">Use a nickname. Please don't enter a full name, birthday, school or other identifying details.</p>
+    <div class="field">
+      <label for="child-name">Nickname</label>
+      <input id="child-name" name="name" type="text" maxlength="30" autocomplete="off" required>
+    </div>
+    <div class="field">
+      <label for="child-grade">Grade level</label>
+      <select id="child-grade" name="grade"></select>
+    </div>
+    <div class="field">
+      <label for="child-support">Support level</label>
+      <select id="child-support" name="support"></select>
+    </div>
+    <p id="child-error" class="dialog-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button id="child-remove" class="link-danger" type="button" hidden>Remove child</button>
+      <span class="spacer"></span>
+      <button id="child-cancel" class="save-btn" type="button">Cancel</button>
+      <button id="child-submit" class="start-btn" type="submit">Add child</button>
+    </div>
+  </form>
+</dialog>
+
+<main class="layout">
+  <aside class="skills" aria-labelledby="skills-title">
+    <div class="skills-head">
+      <h1 id="skills-title">Skills</h1>
+      <p>Pick a skill to see its course targets and progress.</p>
+    </div>
+    <ul id="skill-list" class="skill-list" role="list"></ul>
+  </aside>
+
+  <section id="detail" class="detail" aria-live="polite">
+    <!-- Filled in by dashboard.js -->
+  </section>
+</main>
+
+<!-- Chapter panel: progress form at the top, the chapter's PDF pages at the bottom. -->
+<dialog id="pdf-dialog" class="pdf-dialog" aria-labelledby="pdf-title">
+  <div class="pdf-bar">
+    <div class="pdf-heading">
+      <h2 id="pdf-title">Book pages</h2>
+      <span id="pdf-book" class="pdf-range"></span>
+    </div>
+    <button id="pdf-close" class="start-btn" type="button">Close</button>
+  </div>
+
+  <form id="chapter-form" class="chapter-form" novalidate hidden>
+    <div class="cf-grid">
+      <div class="field">
+        <label for="cf-status">Status</label>
+        <select id="cf-status" name="status">
+          <option value="new">Not started</option>
+          <option value="practicing">Practicing</option>
+          <option value="mastered">Mastered</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cf-start">Start date</label>
+        <input id="cf-start" name="start" type="date">
+      </div>
+      <div class="field">
+        <label for="cf-progress">Current progress <output id="cf-progress-out" for="cf-progress">0%</output></label>
+        <input id="cf-progress" name="progress" type="range" min="0" max="100" step="5" value="0">
+      </div>
+      <div class="field">
+        <label for="cf-completed">Completed date</label>
+        <input id="cf-completed" name="completed" type="date">
+      </div>
+      <div class="field cf-notes">
+        <label for="cf-notes">Notes <span class="optional">(optional)</span></label>
+        <textarea id="cf-notes" name="notes" rows="2" maxlength="500" placeholder="What helped, what was hard, prompts needed"></textarea>
+      </div>
+    </div>
+    <p id="cf-error" class="dialog-error" role="alert"></p>
+    <div class="cf-actions">
+      <span id="cf-saved" class="cf-saved" role="status"></span>
+      <button id="cf-submit" class="start-btn" type="submit">Save progress</button>
+    </div>
+  </form>
+
+  <!-- Download buttons for the chapter's pages; they unlock once progress is saved. -->
+  <section class="pdf-downloads" aria-labelledby="pdf-dl-title">
+    <h3 id="pdf-dl-title">Chapter pages</h3>
+    <p id="pdf-dl-note" class="pdf-dl-note"></p>
+    <div id="pdf-dl-list" class="pdf-dl-list"></div>
+  </section>
+</dialog>
+
+<noscript><p class="noscript">This dashboard needs JavaScript turned on.</p></noscript>
+<script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

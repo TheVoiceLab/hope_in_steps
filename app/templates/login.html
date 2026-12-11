@@ -147,6 +147,21 @@
     font-size: 0.95rem;
   }
   .notice.error { border-color: #f3c2cc; background: #fff1f2; color: #b0122f; }
+  /* Email-code sign-in */
+  .signin-form { display: grid; gap: 0.6rem; width: min(22rem, 100%); text-align: left; }
+  .signin-form label { font-weight: 600; font-size: 0.92rem; }
+  .signin-form input[type="email"], .signin-form input[type="text"] {
+    width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(255, 255, 255, 0.95); color: var(--ink); font: inherit; font-size: 1.05rem;
+  }
+  .signin-form input:focus { border-color: var(--brand); outline: 3px solid rgba(184, 78, 48, 0.2); outline-offset: 0; }
+  .signin-form .code-input { font-size: 1.5rem; letter-spacing: 0.4em; text-align: center; }
+  .signin-form .splash-button { min-width: 0; width: 100%; margin-top: 0.3rem; }
+  .form-note { margin: 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  .signin-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.3rem 0.6rem; font-size: 0.9rem; }
+  .signin-links a, .link-button { color: var(--brand); font-weight: 600; text-decoration: none; }
+  .link-button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .signin-links a:hover, .link-button:hover { text-decoration: underline; }
   .splash-foot {
     position: absolute;
     bottom: 1rem;
@@ -176,7 +191,7 @@
   <div class="splash-content">
     <img class="splash-logo" src="/images/logo-footprint.svg" alt="" aria-hidden="true" width="92" height="92">
     <h1 id="title" class="splash-title">HOPE IN <span>STEPS</span></h1>
-    <p class="splash-copy">Helping every child take the next step. Sign in to continue.</p>
+    <p class="splash-copy">{{COPY}}</p>
     {{ERROR}}
     <div class="providers">
       {{PROVIDERS}}
