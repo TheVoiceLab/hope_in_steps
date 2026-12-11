@@ -2,9 +2,7 @@ import html
 import json
 import logging
 import re
-import secrets
 from pathlib import Path
-from urllib.parse import parse_qs
 
 import pymupdf
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
@@ -12,7 +10,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from . import auth, supabase_auth
+from . import auth, google_auth
 from .config import Settings, get_settings
 
 log = logging.getLogger("hope_in_steps")
@@ -65,97 +63,22 @@ LOGIN_TEMPLATE = (Path(__file__).parent / "templates" / "login.html").read_text(
 ARROW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
-EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
-CODE_RE = re.compile(r"^\d{6,10}$")
-MAX_CODE_TRIES = 5
-MAX_FORM_BYTES = 2048
-SIGNIN_COPY = "Helping every child take the next step. Sign in or sign up with your email: it's one step."
-
-
-def render_login(copy: str, body: str, error: str = "", notice: str = "") -> HTMLResponse:
-    msg = (f'<p class="notice error" role="alert">{html.escape(error)}</p>' if error
-           else f'<p class="notice" role="status">{html.escape(notice)}</p>' if notice else "")
-    page = (LOGIN_TEMPLATE.replace("{{COPY}}", html.escape(copy))
-            .replace("{{ERROR}}", msg).replace("{{PROVIDERS}}", body))
-    return HTMLResponse(page)
-
-
-def csrf_token(request: Request) -> str:
-    """Per-session token that every sign-in form posts back, so other sites can't submit them."""
-    if "csrf" not in request.session:
-        request.session["csrf"] = secrets.token_urlsafe(32)
-    return request.session["csrf"]
-
-
-async def read_form(request: Request) -> dict[str, str]:
-    """Parse a small urlencoded form and check its CSRF token. Returns {} if it isn't valid."""
-    raw = await request.body()
-    if len(raw) > MAX_FORM_BYTES:
-        return {}
-    try:
-        form = {k: v[0] for k, v in parse_qs(raw.decode("utf-8", "replace"), max_num_fields=10).items()}
-    except ValueError:  # too many fields
-        return {}
-    expected = request.session.get("csrf", "")
-    if not expected or not secrets.compare_digest(form.get("csrf", ""), expected):
-        return {}
-    return form
-
-
-def email_form(request: Request, next: str, email: str = "") -> str:
-    return f"""
-      <form class="signin-form" method="post" action="/login/email" novalidate>
-        <input type="hidden" name="csrf" value="{csrf_token(request)}">
-        <input type="hidden" name="next" value="{html.escape(safe_next(next))}">
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
-               maxlength="254" required autofocus value="{html.escape(email)}">
-        <button class="splash-button" type="submit">Email me a code{ARROW_SVG}</button>
-        <p class="form-note">New and returning parents use this same step. There's no separate
-          sign-up and no password: we email you a 6-digit code, and the first time you use it,
-          your account is created.</p>
-      </form>"""
-
-
-def code_form(request: Request) -> str:
-    token = csrf_token(request)
-    return f"""
-      <form class="signin-form" method="post" action="/login/code" novalidate>
-        <input type="hidden" name="csrf" value="{token}">
-        <label for="code">Sign-in code</label>
-        <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
-               pattern="[0-9]*" minlength="6" maxlength="10" required autofocus class="code-input">
-        <button class="splash-button" type="submit">Sign in{ARROW_SVG}</button>
-      </form>
-      <form class="signin-links" method="post" action="/login/resend">
-        <input type="hidden" name="csrf" value="{token}">
-        <button class="link-button" type="submit">Send a new code</button>
-        <span aria-hidden="true">&middot;</span>
-        <a href="/login?change=1">Use a different email</a>
-      </form>"""
-
-
 @app.get("/login", response_class=HTMLResponse)
-def login_page(request: Request, next: str = HOME, error: str | None = None, change: bool = False):
-    s = get_settings()
-    if supabase_auth.configured(s):
-        pending = request.session.get("otp")
-        if pending and not change:
-            return RedirectResponse("/login/code")
-        if change:
-            request.session.pop("otp", None)
-        return render_login(SIGNIN_COPY, email_form(request, next), error or "")
+def login_page(next: str = HOME, error: str | None = None):
     target = html.escape(safe_next(next))
-    items = "".join(
+    google = (f'<a class="splash-button" href="/login/google?next={target}">Sign in with Google{ARROW_SVG}</a>'
+              if google_auth.configured(get_settings()) else "")
+    items = google + "".join(
         f'<a class="splash-button{"" if i == 0 else " secondary"}" '
         f'href="/login/{p.key}?next={target}">{html.escape(p.label)}{ARROW_SVG}</a>'
-        for i, p in enumerate(auth.providers(s).values())
+        for i, p in enumerate(auth.providers(get_settings()).values())
     ) or (
         # Placeholder until sign-in is configured: go straight to the site. No session is
         # created, so pages in PROTECTED_PAGES still require a real sign-in.
         f'<a class="splash-button" href="{target}">Sign in{ARROW_SVG}</a>'
     )
-    return render_login("Helping every child take the next step. Sign in to continue.", items, error or "")
+    err = f'<p class="notice error" role="alert">{html.escape(error)}</p>' if error else ""
+    return LOGIN_TEMPLATE.replace("{{ERROR}}", err).replace("{{PROVIDERS}}", items)
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
@@ -163,92 +86,40 @@ def root(request: Request):
     """The sign-in page is the main page. Signed-in users go straight to the site."""
     if current_user(request):
         return RedirectResponse(HOME)
-    return login_page(request)
+    return login_page()
 
 
-@app.post("/login/email", response_class=HTMLResponse)
-async def login_email(request: Request):
-    """Step 1: email the parent a one-time code."""
+@app.get("/login/google")
+def login_google(request: Request, next: str = HOME):
     s = get_settings()
-    if not supabase_auth.configured(s):
-        raise HTTPException(404)
-    form = await read_form(request)
-    if not form:
-        return RedirectResponse("/login?error=Your+sign-in+page+expired.+Please+try+again.", status_code=303)
-    email = form.get("email", "").strip().lower()
-    next_url = safe_next(form.get("next"))
-    if len(email) > 254 or not EMAIL_RE.match(email):
-        return render_login(SIGNIN_COPY, email_form(request, next_url, email), "Enter a valid email address.")
-    try:
-        supabase_auth.send_code(s, email)
-    except supabase_auth.AuthError as e:
-        if e.status == 429:
-            # Rate limited, usually because a code was just sent. Let them enter that code.
-            request.session["otp"] = {"email": email, "next": next_url, "tries": 0}
-            return login_code_page(request, error=e.message)
-        return render_login(SIGNIN_COPY, email_form(request, next_url, email), e.message)
-    request.session["otp"] = {"email": email, "next": next_url, "tries": 0}
-    return RedirectResponse("/login/code", status_code=303)
+    if not google_auth.configured(s):
+        raise HTTPException(404, "Google sign-in is not set up")
+    url, flow = google_auth.start(s)
+    request.session["google_flow"] = {**flow, "next": safe_next(next)}
+    return RedirectResponse(url)
 
 
-@app.get("/login/code", response_class=HTMLResponse)
-def login_code_page(request: Request, error: str = "", notice: str = ""):
-    """Step 2: the page where the parent types the code."""
-    pending = request.session.get("otp")
-    if not pending:
-        return RedirectResponse("/login")
-    copy = (f"We emailed a code to {pending['email']}. Enter it below to sign in. If this is your first "
-            "time, this also creates your account. The email can take a minute to arrive.")
-    return render_login(copy, code_form(request), error, notice)
-
-
-@app.post("/login/code", response_class=HTMLResponse)
-async def login_code(request: Request):
-    """Step 2: check the code with Supabase and start the session."""
+@app.get(google_auth.CALLBACK_PATH)
+def google_callback(request: Request):
     s = get_settings()
-    pending = request.session.get("otp")
-    if not pending or not supabase_auth.configured(s):
-        return RedirectResponse("/login", status_code=303)
-    form = await read_form(request)
-    if not form:
-        return RedirectResponse("/login?error=Your+sign-in+page+expired.+Please+try+again.", status_code=303)
-    if pending["tries"] >= MAX_CODE_TRIES:
-        return login_code_page(request, error="Too many tries. Send a new code and try again.")
-    code = re.sub(r"\s+", "", form.get("code", ""))
-    if not CODE_RE.match(code):
-        return login_code_page(request, error="Enter the code from the email. It's made of numbers only.")
-    pending["tries"] += 1
-    request.session["otp"] = pending
+    flow = request.session.pop("google_flow", None)
+    if not flow or not google_auth.configured(s):
+        return RedirectResponse("/login?error=Sign-in+session+expired.+Please+try+again.")
+    if request.query_params.get("error") == "access_denied":
+        return RedirectResponse("/login?error=Google+sign-in+was+cancelled.")
     try:
-        user = supabase_auth.verify_code(s, pending["email"], code)
-    except supabase_auth.AuthError as e:
-        return login_code_page(request, error=e.message)
+        claims = google_auth.finish(s, flow, dict(request.query_params))
+    except google_auth.GoogleAuthError as e:
+        log.warning("Google sign-in failed: %s", e)
+        return RedirectResponse("/login?error=Google+sign-in+failed.+Please+try+again.")
     request.session.clear()  # new session on login
     request.session["user"] = {
-        "provider": "supabase",
-        "id": user["id"],
-        "email": user.get("email") or pending["email"],
-        "name": (user.get("user_metadata") or {}).get("full_name"),
+        "provider": "google",
+        "id": claims["sub"],
+        "email": claims.get("email") if claims.get("email_verified") else None,
+        "name": claims.get("name"),
     }
-    return RedirectResponse(pending["next"], status_code=303)
-
-
-@app.post("/login/resend", response_class=HTMLResponse)
-async def login_resend(request: Request):
-    """Send a fresh code to the email the parent already entered."""
-    s = get_settings()
-    pending = request.session.get("otp")
-    if not pending or not supabase_auth.configured(s):
-        return RedirectResponse("/login", status_code=303)
-    if not await read_form(request):
-        return RedirectResponse("/login?error=Your+sign-in+page+expired.+Please+try+again.", status_code=303)
-    try:
-        supabase_auth.send_code(s, pending["email"])
-    except supabase_auth.AuthError as e:
-        return login_code_page(request, error=e.message)
-    pending["tries"] = 0
-    request.session["otp"] = pending
-    return login_code_page(request, notice="We sent a new code. Use the newest email.")
+    return RedirectResponse(flow["next"])
 
 
 @app.get("/login/{provider}")

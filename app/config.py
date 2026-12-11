@@ -29,9 +29,9 @@ class Settings(BaseSettings):
     external_client_id: str = ""
     external_client_secret: str = ""
 
-    # Supabase Auth (email-code sign-in). Project URL and publishable key from Project Settings > API.
-    supabase_url: str = ""
-    supabase_publishable_key: str = ""
+    # Sign in with Google: OAuth client (type "Web application") from Google Cloud Console.
+    google_client_id: str = ""
+    google_client_secret: str = ""
 
     @property
     def protected_list(self) -> list[str]:
